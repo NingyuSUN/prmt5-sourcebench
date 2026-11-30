@@ -5,15 +5,18 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from chemistry_v2 import standardize_structure
 
-RECON = Path("/home/seedna2/.gemini/antigravity/brain/5943980c-5b00-4b66-a5a5-88c5cedf77cb/scratch/m0_recon")
+ROOT = Path(__file__).resolve().parents[1]
+# Set PRMT5_RECON_DIR to the restored source archive when rebuilding the raw tables.
+RECON = Path(os.environ.get("PRMT5_RECON_DIR", ROOT / "data/m0_recon"))
 EXT = RECON / "v1_extract/prmt5-discovery"
-V1_COHORT = Path("/home/seedna2/.gemini/antigravity/brain/c94c7cdc-dbd8-40be-8165-c1c697fb97c6/scratch/repos/prmt5-sourcebench/data/processed/cohort.csv")
+V1_COHORT = ROOT.parent / "data/processed/cohort.csv"
 
 INCLUDED_CHEMBL_ASSAYS = {
     # Track B Train & Track A Negatives (pre-2022)
@@ -51,8 +54,7 @@ def sha_str(text: str) -> str:
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
-    out_dir = root / "data/raw_curated"
+    out_dir = ROOT / "data/raw_curated"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     docs = {}
@@ -152,7 +154,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(v1_pre2020)
 
-    (root / "manifests/v1_sk_quarantine.json").write_text(json.dumps(sk_quarantine, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "manifests/v1_sk_quarantine.json").write_text(json.dumps(sk_quarantine, indent=2) + "\n", encoding="utf-8")
     print(f"Extracted {len(chembl_rows)} ChEMBL rows, {len(mir_out)} Mirati T9a rows, {len(v1_pre2020)} v1 pre-2020 rows, and {sk_quarantine['count']} SK quarantine hashes.")
 
 

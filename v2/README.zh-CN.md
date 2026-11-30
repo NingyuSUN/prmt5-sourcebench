@@ -60,8 +60,8 @@
 全部复现与自动化契约验证仅需 CPU（严格限制 `≤8` 线程）：
 
 ```bash
-cd /home/seedna2/projects/prmt5-v2
 source .venv/bin/activate
+cd v2
 python scripts/evaluate_locked.py --root . --output-dir outputs/replay_check
 pytest -v tests/test_prmt5_v2.py
 ```

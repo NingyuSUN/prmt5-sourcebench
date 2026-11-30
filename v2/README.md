@@ -60,8 +60,8 @@
 Replay all locked metrics, 2,000 paired scaffold resamples, and contract tests entirely on CPU (`≤8` threads):
 
 ```bash
-cd /home/seedna2/projects/prmt5-v2
 source .venv/bin/activate
+cd v2
 python scripts/evaluate_locked.py --root . --output-dir outputs/replay_check
 pytest -v tests/test_prmt5_v2.py
 ```
