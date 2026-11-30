@@ -1,6 +1,6 @@
 <h1 align="center">
   <img src="docs/assets/hero-overview.svg" width="100%"
-       alt="PRMT5 SourceBench — source-audited transfer across patent families, chemical scaffolds and cofactor states" />
+       alt="PRMT5 SourceBench benchmarks inhibitor transfer across patents, scaffolds, and generations. The model combining chirality and 3D cofactor-state pockets reaches 0.6552 average precision on cofactor selectivity." />
 </h1>
 
 <p align="center">
@@ -61,7 +61,7 @@ and `final_metrics_v2.json` in the cofactor output. [Replay contract](docs/PUBLI
   Patent activity bins retain their original inequalities, and journal assays keep their
   cofactor conditions. [Catalytic data card](docs/DATA_CARD.md) · [Cofactor data card](v2/docs/DATA_CARD.md)
 - **Represent the binding site.** A common coordinate frame aligns 13 human PRMT5 co-crystals.
-  Only pre-2023 receptors supply features for scoring later compounds.
+  Only receptor structures released before the benchmark cutoff supply features for scoring later compounds.
   [Structural protocol](v2/docs/PROTOCOL.md)
 - **Keep chemistry and publications apart.** Check parent identity, nonisomeric connectivity,
   Murcko scaffold and source family across train, validation and test.

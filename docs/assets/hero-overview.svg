@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-  <title id="title">PRMT5 SourceBench — evaluation pipeline and results</title>
+  <title id="title">3D cofactor-state pockets lift PRMT5 selectivity AP to 0.6552</title>
   <desc id="desc">Average precision was 0.2553 for adapted MoLFormer on the held-out catalytic patent and 0.6552 for the chiral pocket hybrid on paired cofactor selectivity. The chiral ranker recovered 20 positives among the top 25 potency predictions.</desc>
   <defs>
     <clipPath id="frame"><rect x="1" y="1" width="1198" height="388" rx="12"/></clipPath>
@@ -28,8 +28,8 @@
   </g>
   <g>
     <text x="336" y="35" font-size="11" fill="#7A8086" font-weight="700" letter-spacing="1.2">MEDICINAL CHEMISTRY  /  MODEL TRANSFER</text>
-    <text x="335" y="71" font-size="26" fill="#03522D" font-weight="700">Test inhibitor rankings across PRMT5 series</text>
-    <text x="336" y="99" font-size="14" fill="#575757">Compare catalytic potency and cofactor selectivity across held-out patents and journal assays.</text>
+    <text x="336" y="71" font-size="25" fill="#03522D" font-weight="700">3D cofactor-state pockets lift PRMT5 selectivity AP to 0.6552</text>
+    <text x="336" y="99" font-size="14" fill="#575757">Source-audited inhibitor transfer benchmark across held-out patents, scaffolds, and generations.</text>
   </g>
   <g aria-label="Source-Audited Assay Set → Cofactor-State 3D Pockets → Patent &amp; Scaffold Holdouts → Cross-Gen Transfer Eval">
     <path d="M893 149 H1021" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -66,8 +66,8 @@
     <rect x="616" y="243" width="268" height="126" rx="6" fill="#D7FDEA"/>
     <g>
       <text x="360" y="298" font-size="38" fill="#197A56" font-weight="700">0.2553</text>
-      <text x="360" y="326" font-size="15" fill="#212427" font-weight="700">Catalytic patent AP</text>
-      <text x="360" y="346" font-size="13" fill="#575757">Adapted MoLFormer</text>
+      <text x="360" y="326" font-size="15" fill="#212427" font-weight="700">Held-out patent AP</text>
+      <text x="360" y="346" font-size="13" fill="#575757">Catalytic · adapted MoLFormer</text>
     </g>
     <g>
       <text x="640" y="298" font-size="38" fill="#03522D" font-weight="700">0.6552</text>
@@ -76,7 +76,7 @@
     </g>
     <g>
       <text x="920" y="298" font-size="38" fill="#197A56" font-weight="700">20/25</text>
-      <text x="920" y="326" font-size="15" fill="#212427" font-weight="700">Potency hits in top 25</text>
+      <text x="920" y="326" font-size="15" fill="#212427" font-weight="700">Top-25 potency hits</text>
       <text x="920" y="346" font-size="13" fill="#575757">Chiral within-assay ranker</text>
     </g>
   </g>
