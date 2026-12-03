@@ -1,6 +1,6 @@
 {
   "protocol_id": "PRMT5-V2-3D-COOPERATIVITY-2026",
-  "protocol_freeze_sha256": "c0364ca66ab40301c8fdd61532f45e31b870137524ffd0b88f5f13e7794d4024",
+  "protocol_freeze_sha256": "66632d476118f6883c7659dec32f5149cd1105ce0c5cc8498913ba59c98edf7d",
   "feature_manifest_sha256": "4cafa1f1985324eae9d036bf66b4f977ada7bd0b5f651509b8cb0fe4b4e8af7c",
   "test_labels_accessed": false,
   "test_metrics_computed": false,

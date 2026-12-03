@@ -4,7 +4,7 @@
     {
       "original": "reports/results/final_metrics.json",
       "replay": "data/replay/final-scoring/final_metrics.json",
-      "sha256": "c4c3fc96040ec145933425a21e60a519a4a8f063cf19b91b710bb79d8130fc59",
+      "sha256": "2174a6e900ce2cfe3e0b47eac9e5343c9a543ac64b09469b983238bd1a54e1bb",
       "exact_bytes_equal": true
     },
     {

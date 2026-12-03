@@ -40,23 +40,23 @@ Track A evaluates `98` strictly scaffold-, parent-, nonisomeric-, and study-disj
 
 ### 2.1 Overall Held-Out Track A Performance
 
-| Model | Primary `y_coop_3x` AP `[95% CI]` | `ROC-AUC` `[95% CI]` | Top-20 Hits (`EF`) | Bal. Acc (`Sens` / `Spec`) | Stringent `10x` AP `[95% CI]` | $\Delta\text{pActivity}$ $C$-index `[95% CI]` | Spearman $\rho$ |
+| Model | Primary `y_coop_3x` AP `[95% CI]` | `ROC-AUC` `[95% CI]` | Top-20 Hits (`EF`) | Bal. Acc (`Sens` / `Spec`) | Stringent `10x` AP `[95% CI]` | $\Delta\text{pActivity}$ $C$-index `[95% CI]` | Exact Spearman $\rho$ |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **`B0`** | `0.4490` `[0.3305, 0.5817]` | `0.5000` | `8.98 exp` (`1.00x`) | `0.5000` (`0.00` / `1.00`) | `0.2143` `[0.1250, 0.3367]` | `0.5000` | `0.0000` |
-| **`P0`** | `0.5198` `[0.4080, 0.7267]` | `0.5884` `[0.4465, 0.7124]` | `11` (`1.23x`) | `0.5606` (`0.45` / `0.67`) | `0.2095` `[0.1330, 0.3843]` | `0.5554` `[0.4310, 0.6545]` | `+0.0722` |
-| **`B1`** | `0.5600` `[0.4208, 0.6901]` | `0.5553` `[0.4051, 0.6825]` | `14` (`1.56x`) | `0.5476` (`0.11` / `0.98`) | `0.1862` `[0.1057, 0.4067]` | `0.5159` `[0.3853, 0.6152]` | `+0.0216` |
-| **`M1`** | `0.5951` `[0.4636, 0.7251]` | `0.6582` `[0.5165, 0.7607]` | `13` (`1.45x`) | **`0.6692`** (`0.73` / `0.61`) | `0.2172` `[0.1261, 0.4092]` | `0.6194` `[0.4870, 0.7103]` | **`+0.2728`** |
-| **`M2`** | **`0.6552`** `[0.4992, 0.7976]` | **`0.6768`** `[0.5169, 0.7921]` | **`16` (`1.78x`)** | `0.6006` (`0.39` / `0.81`) | **`0.2319`** `[0.1203, 0.5067]` | **`0.6390`** `[0.5130, 0.7326]` | `+0.2370` |
+| **`P0`** | `0.5198` `[0.4080, 0.7267]` | `0.5884` `[0.4465, 0.7124]` | `11` (`1.23x`) | `0.5606` (`0.45` / `0.67`) | `0.2095` `[0.1330, 0.3843]` | `0.5554` `[0.4310, 0.6545]` | `-0.1630` |
+| **`B1`** | `0.5600` `[0.4208, 0.6901]` | `0.5553` `[0.4051, 0.6825]` | `14` (`1.56x`) | `0.5476` (`0.11` / `0.98`) | `0.1862` `[0.1057, 0.4067]` | `0.5159` `[0.3853, 0.6152]` | `-0.0546` |
+| **`M1`** | `0.5951` `[0.4636, 0.7251]` | `0.6582` `[0.5165, 0.7607]` | `13` (`1.45x`) | **`0.6692`** (`0.73` / `0.61`) | `0.2172` `[0.1261, 0.4092]` | `0.6194` `[0.4870, 0.7103]` | `-0.0420` |
+| **`M2`** | **`0.6552`** `[0.4992, 0.7976]` | **`0.6768`** `[0.5169, 0.7921]` | **`16` (`1.78x`)** | `0.6006` (`0.39` / `0.81`) | **`0.2319`** `[0.1203, 0.5067]` | **`0.6390`** `[0.5130, 0.7326]` | **`+0.0942`** |
 
 ### 2.2 Paired Murcko-Scaffold Bootstrap Contrasts (`2,000` Resamples)
 
 | Contrast | `y_coop_3x` $\Delta\text{AP}$ `[95% CI]` ($p$) | `y_coop_3x` $\Delta\text{ROC-AUC}$ `[95% CI]` ($p$) | $\Delta\text{pActivity}$ $\Delta C\text{-index}$ `[95% CI]` ($p$) |
 |---|---:|---:|---:|
-| **`M2 − B1`** | **`+0.0952`** `[-0.0011, +0.1991]` (`p = 0.052`) | **`+0.1214`** `[+0.0121, +0.2355]` (**`p = 0.033`**) | **`+0.1231`** `[+0.0462, +0.2125]` (**`p < 0.001`**) |
-| **`M2 − M1`** | **`+0.0602`** `[-0.0153, +0.1544]` (`p = 0.113`) | `+0.0185` `[-0.0558, +0.0969]` (`p = 0.586`) | `+0.0196` `[-0.0472, +0.0822]` (`p = 0.512`) |
-| **`M1 − B1`** | `+0.0350` `[-0.0210, +0.1059]` (`p = 0.234`) | **`+0.1029`** `[+0.0142, +0.2106]` (**`p = 0.020`**) | **`+0.1035`** `[+0.0230, +0.2106]` (**`p = 0.013`**) |
-| **`P0 − B1`** | `-0.0402` `[-0.1443, +0.1139]` (`p = 0.686`) | `+0.0330` `[-0.0953, +0.1710]` (`p = 0.613`) | `+0.0395` `[-0.0657, +0.1542]` (`p = 0.437`) |
-| **`M2 − P0`** | **`+0.1354`** `[+0.0062, +0.2221]` (**`p = 0.033`**) | **`+0.0884`** `[+0.0146, +0.1620]` (**`p = 0.020`**) | **`+0.0836`** `[+0.0247, +0.1456]` (**`p = 0.002`**) |
+| **`M2 − B1`** | **`+0.0952`** `[-0.0011, +0.1991]` (`p = 0.053`) | **`+0.1214`** `[+0.0121, +0.2355]` (**`p = 0.034`**) | **`+0.1231`** `[+0.0462, +0.2125]` (**`p < 0.001`**) |
+| **`M2 − M1`** | **`+0.0602`** `[-0.0153, +0.1544]` (`p = 0.114`) | `+0.0185` `[-0.0558, +0.0969]` (`p = 0.587`) | `+0.0196` `[-0.0472, +0.0822]` (`p = 0.513`) |
+| **`M1 − B1`** | `+0.0350` `[-0.0210, +0.1059]` (`p = 0.235`) | **`+0.1029`** `[+0.0142, +0.2106]` (**`p = 0.021`**) | **`+0.1035`** `[+0.0230, +0.2106]` (**`p = 0.014`**) |
+| **`P0 − B1`** | `-0.0402` `[-0.1443, +0.1139]` (`p = 0.687`) | `+0.0330` `[-0.0953, +0.1710]` (`p = 0.614`) | `+0.0395` `[-0.0657, +0.1542]` (`p = 0.438`) |
+| **`M2 − P0`** | **`+0.1354`** `[+0.0062, +0.2221]` (**`p = 0.034`**) | **`+0.0884`** `[+0.0146, +0.1620]` (**`p = 0.021`**) | **`+0.0836`** `[+0.0247, +0.1456]` (**`p = 0.003`**) |
 
 ### 2.3 Per-Study Breakdown: Rational Mechanism Switching (`MECHSWITCH_JMC2025`)
 
@@ -81,8 +81,8 @@ Track B tests cross-document biochemical potency transfer from `≤2021` trainin
 | **`M2`** | `0.4488` `[0.2661, 0.6084]` | `0.5840` `[0.4115, 0.7149]` | `0.5426` `[0.3223, 0.7513]` | `0.4668` `[0.3874, 0.5814]` | `12` (`1.53x`) | **`0.8947`** / `0.0320` / `0.4634` |
 
 **Paired Scaffold-Bootstrap Contrasts (Track B):**
-- Pooled AP: `M1 − B1 = +0.0153` `[-0.0752, +0.0758]` (`p = 0.683`); `M2 − B1 = -0.1150` `[-0.2109, -0.0142]` (`p = 0.029`); `M2 − M1 = -0.1303` `[-0.2208, -0.0252]` (`p = 0.014`).
-- Within-Assay Weighted $C$-index: `M1 − B1 = -0.0201` `[-0.1595, +0.1136]` (`p = 0.778`); `M2 − B1 = -0.0376` `[-0.1523, +0.1075]` (`p = 0.595`).
+- Pooled AP: `M1 − B1 = +0.0153` `[-0.0752, +0.0758]` (`p = 0.684`); `M2 − B1 = -0.1150` `[-0.2109, -0.0142]` (`p = 0.030`); `M2 − M1 = -0.1303` `[-0.2208, -0.0252]` (`p = 0.015`).
+- Within-Assay Weighted $C$-index: `M1 − B1 = -0.0201` `[-0.1595, +0.1136]` (`p = 0.779`); `M2 − B1 = -0.0376` `[-0.1523, +0.1075]` (`p = 0.596`).
 
 ### 3.2 Per-Assay Dissection: Why Standard Series Succeeded While the Mechanism-Switched Counter-Screen Diverged
 
@@ -104,3 +104,12 @@ Track B tests cross-document biochemical potency transfer from `≤2021` trainin
 2. **Chirality + Pairwise Ranking Boosts Early Virtual-Screening Enrichment (`M1` `Top-25 = 20/25` = `80%` Precision) and Solves Nucleoside SAR (`CHEMBL5544428` `M2 AP = 0.7181` vs `B1 = 0.3808`), While Exposing Calibration & Induced-Fit Tradeoffs:**
    - Natural-prevalence OOF ranker calibration in `M1`/`M2` eliminated v1's catastrophic false-negative collapse (`2.9%` SK sensitivity → `57.9%–89.5%` sensitivity), though at the cost of over-calling positives (`low specificity`) when applied to decoy-heavy libraries like `CHEMBL5509028` (`0%` positives) without assay-specific control anchors. In practice, **1–3 internal reference controls (`EPZ015666`, `LLY-283`, `MRTX1719`) per new assay plate** should be used to anchor absolute potency thresholds rather than relying on unanchored probability cutoffs.
    - Resolving subtle congeneric potency cliffs *within* induced-fit or anti-target counter-screen series (`CHEMBL6157149`) requires explicit-solvent receptor flexibility (`MD` / `FEP+`) and joint multi-task modeling of both `PRMT5•SAM` and `PRMT5•MTA` states.
+
+---
+
+## 5. Historical Seal & Prospective Code Audit Note
+
+To preserve strict non-adaptive integrity of the pre-scoring Stage 1/Stage 2 freeze (`data/processed/`, `data/predictions/sealed_predictions.csv`), the frozen cohort CSVs and sealed test prediction probabilities remain byte-identical to their original pre-evaluation seal (all original and refreshed SHA-256 digests are archived in [`receipts/public_sanitization_addendum.json`](../receipts/public_sanitization_addendum.json)). Post-release code hardening updated prospective cohort construction and Stage 3 evaluation contracts as follows:
+- **`scripts/build_cohorts_m0.py`:** Prospective runs enforce `srec["relation"] in ("=", ">", ">=")` for positive selectivity, quarantine threshold-straddling censored pairs (`paired_cooperativity_labels`; note `3` left-censored `MTA < 35 nM` test rows — `TA_TE_74ecdedaf17bd2c7`, `TA_TE_eedcd1c6fb3ffa68`, `TA_TE_dd33dee65d790d20` — were retained as `0` in the historical frozen CSV), and check `relation in ("=", "<", "<=")` on potency cutoffs.
+- **`scripts/evaluate_locked.py` & `scripts/metrics_v2.py`:** Pooled Track A Spearman $\rho$ is restricted to exact uncensored pairs (`ta_dp_rel == "="`, `n = 62`), coarse `"interval"` patent bins are excluded from `censor_aware_concordance_index`, and two-sided paired scaffold-bootstrap $p$-values use finite-sample `(k + 1) / (B + 1)` clamped to `<= 1.0`.
+- **`scripts/featurize_3d.py`:** Prospective 3D conformer optimization guards empty `MMFFOptimizeMoleculeConfs` outputs (UFF / zero-energy fallback) and masks unconverged `flag == -1` conformers with `+inf` prior to `min`/`argmin`.

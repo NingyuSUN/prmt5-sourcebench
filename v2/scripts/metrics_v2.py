@@ -116,6 +116,7 @@ def censor_aware_concordance_index(
       '='  : exact p_target
       '<'  : IC50 < val => true p_target >= p_target (right-censored upward in potency)
       '>'  : IC50 > val => true p_target <= p_target (left-censored downward in potency)
+    Coarse 'interval' patent bins lack exact point ordering and are excluded.
     Pair (i, j) with p_i > p_j + min_diff is comparable iff:
       i has rel in ('=', '<', '<=') AND j has rel in ('=', '>', '>=').
     """
@@ -125,8 +126,8 @@ def censor_aware_concordance_index(
     n = len(p)
     concordant = 0.0
     total_pairs = 0
-    can_be_higher = np.array([r in ("=", "<", "<=", "exact", "interval") for r in rels])
-    can_be_lower = np.array([r in ("=", ">", ">=", "exact", "interval") for r in rels])
+    can_be_higher = np.array([r in ("=", "<", "<=", "exact") for r in rels])
+    can_be_lower = np.array([r in ("=", ">", ">=", "exact") for r in rels])
 
     for i in range(n):
         if not can_be_higher[i]:
@@ -236,11 +237,22 @@ def paired_scaffold_bootstrap(
         arr_a = np.asarray(samples[m_a], dtype=float)
         arr_b = np.asarray(samples[m_b], dtype=float)
         diff = arr_a - arr_b
-        pt_diff = float(point_est[m_a] - point_est[m_b])
-        p_two = float(2.0 * min(np.mean(diff <= 0.0), np.mean(diff >= 0.0))) if len(diff) else None
+        pt_a, pt_b = point_est.get(m_a), point_est.get(m_b)
+        pt_diff = (
+            float(pt_a - pt_b)
+            if (pt_a is not None and pt_b is not None and math.isfinite(pt_a) and math.isfinite(pt_b))
+            else None
+        )
+        if len(diff):
+            k_tail = int(min(np.sum(diff <= 0.0), np.sum(diff >= 0.0)))
+            p_two = float(min(1.0, 2.0 * (k_tail + 1) / (len(diff) + 1)))
+            ci95 = [float(np.quantile(diff, 0.025)), float(np.quantile(diff, 0.975))]
+        else:
+            p_two = None
+            ci95 = [None, None]
         diff_ci[f"{m_a}_minus_{m_b}"] = {
             "point_diff": pt_diff,
-            "ci95": [float(np.quantile(diff, 0.025)), float(np.quantile(diff, 0.975))] if len(diff) else [None, None],
+            "ci95": ci95,
             "bootstrap_two_sided_p": p_two,
         }
 

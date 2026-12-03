@@ -2,7 +2,7 @@
   "status": "SCORED_LOCKED_PREDICTIONS",
   "cohort_sha256": "17772cc5f360464abb2d5b913f1055ca60921d71315dfc03aa93baa1d8d89c96",
   "protocol_sha256": "283d38f275ef4c91d17dc87f1049213936543353d873198ba219b9a0b5890d1f",
-  "selection_lock_sha256": "721965b09f0a736e674be70be7338b131668f62a732905f8e6c7f02b5cf6f4ab",
+  "selection_lock_sha256": "27f544813a78b5d5ebf5f26d51a4e8030f737f786ef1fd1661b7fdb7be98c0b3",
   "predictions_sha256": "c1c5dd8045dc25dda805e31c2547bab1f3e2535f9d83de7d81ce8a47c02eec9d",
   "n": 246,
   "positive": 69,

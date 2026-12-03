@@ -60,6 +60,50 @@ def sha256_str(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def paired_cooperativity_labels(
+    rm: str, vm: float, rs: str, vs: float
+) -> tuple[int | None, int | None, float]:
+    """Derive censor-aware binary cooperativity labels (`y_coop_3x`, `y_coop_10x`) and log10(SAM/MTA).
+
+    Returns `None` for any binary label whose censored interval straddles the selectivity or potency
+    decision boundary, preventing ambiguous censored bounds from being forced into positive or negative labels.
+    """
+    if vm <= 0 or vs <= 0:
+        raise ValueError(f"Non-positive paired activity values: vm={vm}, vs={vs}")
+    dp = math.log10(vs / vm)
+
+    # y_coop_3x: log10(SAM / MTA) >= 0.5 AND Activity_MTA < 10,000 nM
+    pos_3x = (
+        rm in ("=", "<", "<=")
+        and rs in ("=", ">", ">=")
+        and dp >= 0.5
+        and (vm < 10000.0 or (vm == 10000.0 and rm == "<"))
+    )
+    neg_3x_pot = rm in ("=", ">", ">=") and vm >= 10000.0
+    neg_3x_sel = (
+        rs in ("=", "<", "<=")
+        and rm in ("=", ">", ">=")
+        and (dp < 0.5 or (dp == 0.5 and (rs == "<" or rm == ">")))
+    )
+    y3 = 1 if pos_3x else (0 if (neg_3x_pot or neg_3x_sel) else None)
+
+    # y_coop_10x: log10(SAM / MTA) >= 1.0 AND Activity_MTA <= 1,000 nM
+    pos_10x = (
+        rm in ("=", "<", "<=")
+        and vm <= 1000.0
+        and rs in ("=", ">", ">=")
+        and dp >= 1.0
+    )
+    neg_10x_pot = rm in ("=", ">", ">=") and (vm > 1000.0 or (vm == 1000.0 and rm == ">"))
+    neg_10x_sel = (
+        rs in ("=", "<", "<=")
+        and rm in ("=", ">", ">=")
+        and (dp < 1.0 or (dp == 1.0 and (rs == "<" or rm == ">")))
+    )
+    y10 = 1 if pos_10x else (0 if (neg_10x_pot or neg_10x_sel) else None)
+    return y3, y10, dp
+
+
 def write_csv(path: Path, rows: list[dict]) -> None:
     if not rows:
         raise ValueError(f"Refusing to write empty CSV: {path}")
@@ -223,9 +267,10 @@ def main() -> None:
                 continue
             (rm, vm), (rs, vs) = next(iter(m_set)), next(iter(s_set))
             st = conds["MTA_2uM"][0][2]
-            dp = math.log10(vs / vm)
-            y3 = int(dp >= 0.5 and vm < 10000.0 and rm in ("=", "<", "<="))
-            y10 = int(dp >= 1.0 and vm <= 1000.0 and rm in ("=", "<", "<="))
+            y3, y10, dp = paired_cooperativity_labels(rm, vm, rs, vs)
+            if y3 is None or y10 is None:
+                exclusions.append({"track": "track_a", "assay_id": "MIRATI_T9A", "smiles": iso_smi, "reason": "censored_threshold_straddling"})
+                continue
             track_a["train"].append({
                 "row_id": f"TA_TR_{st['compound_id']}",
                 **st,
@@ -271,7 +316,7 @@ def main() -> None:
 
     for aid in ("CHEMBL5734993", "CHEMBL5737088", "CHEMBL5737758"):
         for iso_smi, rec in aggregate_chembl_assay(aid, quarantine_controls=False).items():
-            if rec["relation"] in ("=", "<") and rec["value_nM"] <= 100.0 and iso_smi not in ta_seen_iso:
+            if rec["relation"] in ("=", "<", "<=") and rec["value_nM"] <= 100.0 and iso_smi not in ta_seen_iso:
                 track_a["train"].append({
                     "row_id": f"TA_TR_{rec['compound_id']}",
                     "compound_id": rec["compound_id"],
@@ -307,9 +352,10 @@ def main() -> None:
                 exclusions.append({"track": "track_a", "assay_id": f"{a_mta}+{a_sam}", "smiles": iso_smi, "reason": "cross_split_scaffold_or_noniso_quarantine"})
                 continue
             vm, vs = mrec["value_nM"], srec["value_nM"]
-            dp = math.log10(vs / vm)
-            y3 = int(dp >= 0.5 and vm < 10000.0 and mrec["relation"] in ("=", "<"))
-            y10 = int(dp >= 1.0 and vm <= 1000.0 and mrec["relation"] in ("=", "<"))
+            y3, y10, dp = paired_cooperativity_labels(mrec["relation"], vm, srec["relation"], vs)
+            if y3 is None or y10 is None:
+                exclusions.append({"track": "track_a", "assay_id": f"{a_mta}+{a_sam}", "smiles": iso_smi, "reason": "censored_threshold_straddling"})
+                continue
             track_a[split].append({
                 "row_id": f"{prefix}_{mrec['compound_id']}",
                 "compound_id": mrec["compound_id"],
@@ -338,7 +384,7 @@ def main() -> None:
         "TNG_BMC2022", "HCT116_MTAP_KO_vs_WT_SDMA", ta_train_noniso, ta_train_scaff
     )
     for iso_smi, rec in aggregate_chembl_assay("CHEMBL5130634", quarantine_controls=True).items():
-        if rec["value_nM"] <= 200.0 and rec["nonisomeric_smiles"] not in ta_train_noniso and rec["scaffold_group"] not in ta_train_scaff:
+        if rec["relation"] in ("=", "<", "<=") and rec["value_nM"] <= 200.0 and rec["nonisomeric_smiles"] not in ta_train_noniso and rec["scaffold_group"] not in ta_train_scaff:
             track_a["validation"].append({
                 "row_id": f"TA_VAL_{rec['compound_id']}",
                 "compound_id": rec["compound_id"],
@@ -386,7 +432,7 @@ def main() -> None:
                 })
     val_seen_iso = {r["canonical_smiles"] for r in track_a["validation"]}
     for iso_smi, rec in aggregate_chembl_assay("CHEMBL5167913", quarantine_controls=True).items():
-        if rec["value_nM"] <= 100.0 and iso_smi not in val_seen_iso and rec["nonisomeric_smiles"] not in ta_train_noniso and rec["scaffold_group"] not in ta_train_scaff:
+        if rec["relation"] in ("=", "<", "<=") and rec["value_nM"] <= 100.0 and iso_smi not in val_seen_iso and rec["nonisomeric_smiles"] not in ta_train_noniso and rec["scaffold_group"] not in ta_train_scaff:
             track_a["validation"].append({
                 "row_id": f"TA_VAL_{rec['compound_id']}",
                 "compound_id": rec["compound_id"],
@@ -479,7 +525,7 @@ def main() -> None:
         for iso_smi, rec in aggregate_chembl_assay(aid, quarantine_controls=False).items():
             if iso_smi in tb_seen_train:
                 continue
-            y = 1 if (rec["relation"] in ("=", "<") and rec["value_nM"] <= 100.0) else (0 if (rec["relation"] in ("=", ">") and rec["value_nM"] > 100.0) else None)
+            y = 1 if (rec["relation"] in ("=", "<", "<=") and rec["value_nM"] <= 100.0) else (0 if (rec["relation"] in ("=", ">", ">=") and rec["value_nM"] > 100.0) else None)
             if y is None:
                 continue
             track_b["train"].append({
@@ -549,7 +595,7 @@ def main() -> None:
             if iso_smi in tb_val_seen or rec["nonisomeric_smiles"] in tb_train_noniso or rec["scaffold_group"] in tb_train_scaff:
                 exclusions.append({"track": "track_b", "assay_id": aid, "smiles": iso_smi, "reason": "cross_split_quarantine"})
                 continue
-            y = 1 if (rec["relation"] in ("=", "<") and rec["value_nM"] <= 100.0) else (0 if (rec["relation"] in ("=", ">") and rec["value_nM"] > 100.0) else None)
+            y = 1 if (rec["relation"] in ("=", "<", "<=") and rec["value_nM"] <= 100.0) else (0 if (rec["relation"] in ("=", ">", ">=") and rec["value_nM"] > 100.0) else None)
             if y is None:
                 continue
             track_b["validation"].append({
@@ -594,7 +640,7 @@ def main() -> None:
             if iso_smi in tb_test_seen or rec["nonisomeric_smiles"] in tb_dev_noniso or rec["scaffold_group"] in tb_dev_scaff:
                 exclusions.append({"track": "track_b", "assay_id": aid, "smiles": iso_smi, "reason": "cross_split_scaffold_or_control_quarantine"})
                 continue
-            y = 1 if (rec["relation"] in ("=", "<") and rec["value_nM"] <= 100.0) else (0 if (rec["relation"] in ("=", ">") and rec["value_nM"] > 100.0) else None)
+            y = 1 if (rec["relation"] in ("=", "<", "<=") and rec["value_nM"] <= 100.0) else (0 if (rec["relation"] in ("=", ">", ">=") and rec["value_nM"] > 100.0) else None)
             if y is None:
                 continue
             track_b["test"].append({

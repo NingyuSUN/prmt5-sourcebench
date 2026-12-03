@@ -47,8 +47,13 @@ from rdkit.Chem import (
     rdMolDescriptors,
     rdShapeHelpers,
 )
-from meeko import MoleculePreparation, PDBQTWriterLegacy
-from vina import Vina
+try:
+    from meeko import MoleculePreparation, PDBQTWriterLegacy
+    from vina import Vina
+except ImportError:  # Optional in CPU-only unit-test environments that do not run Vina
+    MoleculePreparation = None  # type: ignore[assignment]
+    PDBQTWriterLegacy = None  # type: ignore[assignment]
+    Vina = None  # type: ignore[assignment]
 
 RDLogger.DisableLog("rdApp.warning")
 RDLogger.DisableLog("rdApp.error")
@@ -128,7 +133,32 @@ def _soft_lj_repulsion(lig_pts: np.ndarray, target_pts: np.ndarray, r0: float = 
     return float(np.minimum(50.0, 10.0 * np.sum(pen ** 4)))
 
 
+def _conformer_mmff_summary(mol_h: Chem.Mol, conf_ids: list[int], opt_res: list[tuple[int, float]] | None = None) -> tuple[list[float], float, float, int]:
+    """Summarize conformer energies safely under empty MMFF94s results or unconverged (flag == -1) conformers."""
+    if not conf_ids:
+        AllChem.Compute2DCoords(mol_h)
+        return [0.0], 0.0, 0.0, 0
+
+    if opt_res is None:
+        opt_res = AllChem.MMFFOptimizeMoleculeConfs(mol_h, numThreads=1, maxIters=200, mmffVariant="MMFF94s")
+
+    raw_energies = [float(e) if flag != -1 and math.isfinite(e) else math.inf for flag, e in opt_res]
+    if not raw_energies or not any(math.isfinite(e) for e in raw_energies):
+        uff_res = AllChem.UFFOptimizeMoleculeConfs(mol_h, numThreads=1, maxIters=200)
+        raw_energies = [float(e) if flag != -1 and math.isfinite(e) else math.inf for flag, e in uff_res]
+    if not raw_energies or not any(math.isfinite(e) for e in raw_energies):
+        raw_energies = [0.0] * len(conf_ids)
+
+    e_min_mmff = float(min(raw_energies))
+    best_mmff_idx = int(np.argmin(raw_energies))
+    finite_vals = [e for e in raw_energies if math.isfinite(e)]
+    e_spread = float(max(finite_vals) - e_min_mmff) if len(finite_vals) > 1 else 0.0
+    return raw_energies, e_min_mmff, e_spread, best_mmff_idx
+
+
 def _init_worker(root_str: str) -> None:
+    if Vina is None or MoleculePreparation is None or PDBQTWriterLegacy is None:
+        raise ImportError("AutoDock Vina and Meeko are required to initialize 3D docking workers")
     os.environ["OMP_NUM_THREADS"] = "1"
     os.environ["MKL_NUM_THREADS"] = "1"
     RDLogger.DisableLog("rdApp.warning")
@@ -258,17 +288,7 @@ def _featurize_one(item: tuple[str, str]) -> dict[str, Any]:
         ps2.numThreads = 1
         conf_ids = list(AllChem.EmbedMultipleConfs(mol_h, numConfs=4, params=ps2))
 
-    energies = []
-    if conf_ids:
-        opt_res = AllChem.MMFFOptimizeMoleculeConfs(mol_h, numThreads=1, maxIters=200, mmffVariant="MMFF94s")
-        energies = [float(e) if flag != -1 and math.isfinite(e) else 0.0 for flag, e in opt_res]
-    else:
-        AllChem.Compute2DCoords(mol_h)
-        energies = [0.0]
-
-    e_min_mmff = min(energies) if energies else 0.0
-    e_spread = (max(energies) - e_min_mmff) if len(energies) > 1 else 0.0
-    best_mmff_idx = int(np.argmin(energies))
+    energies, e_min_mmff, e_spread, best_mmff_idx = _conformer_mmff_summary(mol_h, conf_ids)
     mol_noh = Chem.RemoveHs(mol_h)
 
     # 3D global shape descriptors on lowest-energy MMFF94s conformer
@@ -303,12 +323,17 @@ def _featurize_one(item: tuple[str, str]) -> dict[str, Any]:
                         best_shape = 1.0 - shape_dist
                     except Exception:
                         best_shape = 0.0
+        c_strain = (
+            float(energies[best_cidx] - e_min_mmff)
+            if (energies and best_cidx < len(energies) and math.isfinite(energies[best_cidx]))
+            else float(e_spread)
+        )
         state_best[skey] = {
             "o3a": best_sc,
             "o3a_norm": best_sc / n_heavy,
             "shape_sim": best_shape,
             "aligned_mol": best_aligned,
-            "strain": float(energies[best_cidx] - e_min_mmff) if energies else 0.0,
+            "strain": c_strain,
         }
 
     prep = _W_STATE["prep"]

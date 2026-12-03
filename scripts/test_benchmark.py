@@ -186,6 +186,20 @@ class OutputIntegrity(unittest.TestCase):
         self.assertEqual(difference, 0)
         self.assertTrue(np.isfinite(score).all())
 
+    def test_logistic_estimator_branches_cleanly_by_sklearn_version(self):
+        with mock.patch.object(common.sklearn, '__version__', '1.7.2'), \
+             mock.patch.object(common, 'LogisticRegression', wraps=common.LogisticRegression) as lr_cls:
+            common.logistic_estimator(1.0)
+            _, kwargs_old = lr_cls.call_args
+            self.assertEqual(kwargs_old.get('penalty'), 'l2')
+            self.assertNotIn('l1_ratio', kwargs_old)
+        with mock.patch.object(common.sklearn, '__version__', '1.9.1'), \
+             mock.patch.object(common, 'LogisticRegression', wraps=common.LogisticRegression) as lr_cls:
+            common.logistic_estimator(1.0)
+            _, kwargs_new = lr_cls.call_args
+            self.assertEqual(kwargs_new.get('l1_ratio'), 0.0)
+            self.assertNotIn('penalty', kwargs_new)
+
     def test_unknown_or_test_group_never_reaches_feature_creation(self):
         with mock.patch.object(training, 'features') as feature:
             with self.assertRaises(ValueError):

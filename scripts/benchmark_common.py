@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+import sklearn
 from rdkit import Chem
 from rdkit.Chem import rdFingerprintGenerator
 from sklearn.base import BaseEstimator, ClassifierMixin
@@ -156,12 +157,25 @@ def choose_threshold(y, score, split='validation'):
     return best[1]
 
 
+def _sklearn_version_tuple(version_text=None):
+    raw = sklearn.__version__ if version_text is None else str(version_text)
+    parts = []
+    for token in raw.split('.')[:2]:
+        digits = ''.join(ch for ch in token if ch.isdigit())
+        parts.append(int(digits) if digits else 0)
+    while len(parts) < 2:
+        parts.append(0)
+    return (parts[0], parts[1])
+
+
 def logistic_estimator(C):
     if C not in LOGISTIC_C:
         raise ValueError('C outside frozen budget')
-    # sklearn1.9 deprecates explicit penalty='l2'; l1_ratio=0 is its L2 equivalent.
-    return LogisticRegression(C=C, l1_ratio=0.0, class_weight='balanced', max_iter=5000,
-                              solver='lbfgs', random_state=17)
+    # sklearn >= 1.8 deprecates explicit penalty='l2' in favor of l1_ratio=0.0;
+    # sklearn < 1.8 (e.g. 1.7.2 in encoder.txt) warns and ignores l1_ratio without penalty='elasticnet'.
+    reg_kwargs = {'l1_ratio': 0.0} if _sklearn_version_tuple() >= (1, 8) else {'penalty': 'l2'}
+    return LogisticRegression(C=C, class_weight='balanced', max_iter=5000,
+                              solver='lbfgs', random_state=17, **reg_kwargs)
 
 
 def fit_scaled_logistic(x, y, C, split='train'):

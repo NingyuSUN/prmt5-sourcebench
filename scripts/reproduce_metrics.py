@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 # Filled from the released byte-level replay manifest, independently of --root.
-MANIFEST_SHA256 = 'ed3ed19d5d41b89643453e7bbac2b9a379439333c84c6ca3dc3e91f8effbac47'
+MANIFEST_SHA256 = '17ecdb6ef08240196ebf44f26b73e9afe043cbe049c832c40906acfa1582dea3'
 MANIFEST_PATH = 'manifests/public_scoring_replay.json'
 
 

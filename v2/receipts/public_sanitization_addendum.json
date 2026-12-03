@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "addendum_date": "2026-12-03",
+  "upstream_commit": "cb0e5c86825b81bdcc952415554330a46f2fcc7d",
+  "scientific_cohort_feature_and_prediction_bytes_changed": false,
+  "summary": "Post-publication sanitization and prospective statistical/software hardening addendum. All frozen cohort CSVs, 3D pocket-physics feature arrays, model weights/thresholds, and pre-evaluation sealed test prediction probabilities remain 100% byte-identical to the original seals (2026-10-16 for v1; 2026-11-20 for v2). Original pre-sanitization SHA-256 digests are archived alongside refreshed post-sanitization digests.",
+  "immutable_scientific_artifacts_sha256": {
+    "data/processed/cohort.csv": "17772cc5f360464abb2d5b913f1055ca60921d71315dfc03aa93baa1d8d89c96",
+    "data/predictions/final_predictions.csv": "c1c5dd8045dc25dda805e31c2547bab1f3e2535f9d83de7d81ce8a47c02eec9d",
+    "data/predictions/bootstrap_draws.json": "06f35bfb5580309a2b0e998ec2d4ea6cb648a66e21196019d8971b0df41b7ef5",
+    "v2/data/processed/track_a_structures.csv": "b608abe51f33f087a5800ea633a7d01470ace1e72a710ce0127a73c5567e7825",
+    "v2/data/processed/track_a_dev_labels.csv": "35bc1dc8e161ebb1d6f8a403b0b2d6c76a5e0ff8b0593b1af4cdf6b3bc3518ba",
+    "v2/data/processed/sealed_test_labels/track_a_test_labels.csv": "748d8f9c47274bd488106201265b26d16bf6eb2cdd3f11eccb9780aac23f75c2",
+    "v2/data/processed/track_b_structures.csv": "751065e28fdc37adc4e22fdc80fdee355ac5a40ff4c749b0b13519672361282c",
+    "v2/data/processed/track_b_dev_labels.csv": "a677905d7b94529fa845cd154bbf7a27132beb95fc823cd5507ac63daf056b0e",
+    "v2/data/processed/sealed_test_labels/track_b_test_labels.csv": "16dbff5867e2fbb3698db575bfd601f464bedc3ff49365a0a6983814b6263076",
+    "v2/data/processed/features/molecular_features_v2.npz": "ffbd74c400b164e110f911238f50dad3659610d79d1b8cf6cf4ca72a9e4b22d9",
+    "v2/data/processed/features/pocket_physics_3d_table.csv": "343e117c986063894189cdb52a2a860ffdc909f6452a17dbedd404b7d7025d40",
+    "v2/data/predictions/sealed_predictions.csv": "74200244d711112eea128971da771672a4f3d1d3599d7b78b0430307b9c89267",
+    "v2/data/predictions/validation_predictions.csv": "fbc3a4728f2dd8d4a8c56ee68671c5cacbb2b758e966bdcac35e68dd9230ce49"
+  },
+  "refreshed_bindings": {
+    "scripts/benchmark_common.py": {
+      "original_pre_sanitization_sha256": "092266544dd05abb8d72ef4a3dfc06de03ba1246ddb6d9f980efb3f78396a1bd",
+      "refreshed_post_sanitization_sha256": "92feb1c2b772bb321f8256b14c362853f35fef70c6ecbe2d78f0bea5245a463d"
+    },
+    "manifests/model_selection_lock.json": {
+      "original_pre_sanitization_sha256": "fcd5cd677d5204b368661eebd52e531102aedb0fca622f930e8e9fbe420f493b",
+      "refreshed_post_sanitization_sha256": "1cd7b08313a2287693affb2f6719de3ae9d0e7e496ebf19987f472dc06fa09ff"
+    },
+    "manifests/final_selection_lock.json": {
+      "original_pre_sanitization_sha256": "721965b09f0a736e674be70be7338b131668f62a732905f8e6c7f02b5cf6f4ab",
+      "refreshed_post_sanitization_sha256": "27f544813a78b5d5ebf5f26d51a4e8030f737f786ef1fd1661b7fdb7be98c0b3"
+    },
+    "reports/results/final_metrics.json": {
+      "original_pre_sanitization_sha256": "c4c3fc96040ec145933425a21e60a519a4a8f063cf19b91b710bb79d8130fc59",
+      "refreshed_post_sanitization_sha256": "2174a6e900ce2cfe3e0b47eac9e5343c9a543ac64b09469b983238bd1a54e1bb"
+    },
+    "manifests/public_scoring_replay.json": {
+      "original_pre_sanitization_sha256": "ed3ed19d5d41b89643453e7bbac2b9a379439333c84c6ca3dc3e91f8effbac47",
+      "refreshed_post_sanitization_sha256": "17ecdb6ef08240196ebf44f26b73e9afe043cbe049c832c40906acfa1582dea3"
+    },
+    "v2/configs/protocol_v2.yaml": {
+      "original_pre_sanitization_sha256": "4b864aac07d7363ded45dd3c7957a130f12c47856874983cceab957a1a5b421a",
+      "refreshed_post_sanitization_sha256": "76e17da3e92842643fa92c499e486426f6dd8a9abfc0c5391360a2ec98689de5"
+    },
+    "v2/scripts/build_cohorts_m0.py": {
+      "original_pre_sanitization_sha256": "d9932e1e68ba322627ddcb5dae5775e5add8887a4d15f97effefbcf0b790538c",
+      "refreshed_post_sanitization_sha256": "9c016cbe89309638c4b93148efbd96e6e5d555fa65b91cf49a9f2ac5438ce609"
+    },
+    "v2/scripts/featurize_3d.py": {
+      "original_pre_sanitization_sha256": "af01b577536f75d416718e7436f132b313ff8cb8b8ed38fff284652df0ea821e",
+      "refreshed_post_sanitization_sha256": "42edba5bbc82cd30fa47ad4d28673f9e766e06df6d847b949bf0e21579069161"
+    },
+    "v2/scripts/metrics_v2.py": {
+      "original_pre_sanitization_sha256": "5d06e796ee89548a13db810f181e3695725e3f173d693e4247972f7bca2a97e2",
+      "refreshed_post_sanitization_sha256": "90cbf6a0aeb8ceef022d7831e6df980ea4242f7f1ed2a0542570ae49ff306bc3"
+    },
+    "v2/scripts/evaluate_locked.py": {
+      "original_pre_sanitization_sha256": "06141ce31fa5cdb9671a86ca6f5a7f85ea35ca6a56dde836dfe7a04d8d7087a8",
+      "refreshed_post_sanitization_sha256": "dbd00048dfbf7a37f658c85630930388c0e3242c264bc782057f81b49f791462"
+    },
+    "v2/manifests/cohort_split_manifest.json": {
+      "original_pre_sanitization_sha256": "85d413460cd876a0eb36823d3dbb457ab7c1721caf8d412aed7a0d9580d13678",
+      "refreshed_post_sanitization_sha256": "e272673bf605bfffb702fb928eea43f5cff43ae593c877889580d1512e7a1627"
+    },
+    "v2/receipts/protocol_freeze.json": {
+      "original_pre_sanitization_sha256": "c0364ca66ab40301c8fdd61532f45e31b870137524ffd0b88f5f13e7794d4024",
+      "refreshed_post_sanitization_sha256": "66632d476118f6883c7659dec32f5149cd1105ce0c5cc8498913ba59c98edf7d"
+    },
+    "v2/manifests/model_selection_lock.json": {
+      "original_pre_sanitization_sha256": "27e0882ef37df2dd7e35f7629a7013ddfccd6bb6384f949fda3d29cc454de525",
+      "refreshed_post_sanitization_sha256": "d62ca511926362301b806e83d6b3db54a19dbf109c9dbe7ed53677e65f7e088b"
+    },
+    "v2/receipts/prediction_seal.json": {
+      "original_pre_sanitization_sha256": "aa3b36a6a9908b459d71f756195eb0188d47264c8127171866630bacfa7691be",
+      "refreshed_post_sanitization_sha256": "c2fd67a96def95635586a76e48426d3eae803b9f4f34e234a3f7f3fd7eeb8456"
+    },
+    "v2/reports/results/final_metrics_v2.json": {
+      "original_pre_sanitization_sha256": "beb89febc00c4c9ea3d3ecf248b79777a5db7989844469ac2522c3036e873f16",
+      "refreshed_post_sanitization_sha256": "9b8e10f651ba53cf95a3494d75e59f181354da92d64242057ba050c39f5ffddc"
+    },
+    "v2/reports/results/bootstrap_summary_v2.json": {
+      "original_pre_sanitization_sha256": "a9fae45148d41eb96a62d7f396750ab0a7f18e20a3a6034b8aaf375fc1d82cb8",
+      "refreshed_post_sanitization_sha256": "83b896a2d2b0900a31d25e4d105356ae0009e0b2f3eb51b6544f808b64387ddc"
+    }
+  }
+}

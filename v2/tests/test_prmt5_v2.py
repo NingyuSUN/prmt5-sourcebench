@@ -14,8 +14,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from build_cohorts_m0 import paired_cooperativity_labels
 from chemistry_v2 import standardize_structure
 from evaluate_locked import evaluate_all, verify_full_seal_chain
+from featurize_3d import _conformer_mmff_summary
+from metrics_v2 import censor_aware_concordance_index, paired_scaffold_bootstrap
 
 
 def sha256_str(text: str) -> str:
@@ -178,3 +181,160 @@ class TestMarkdownReportExactConsistency:
             assert str(m0["track_b"]["splits"]["test"]["rows"]) in txt
             for metric_str in (ta_m2_ap3, ta_b1_ap3, ta_p0_ap3, tb_m2_ap, tb_b1_ap, tb_m2_ci):
                 assert metric_str in txt, f"Exact metric {metric_str} missing from {doc_rel}"
+
+        p_ap_m2_b1 = f"p = {fm['track_a']['bootstrap_2000']['ap_y_coop_3x']['paired_differences']['M2_minus_B1']['bootstrap_two_sided_p']:.3f}"
+        p_auc_m2_b1 = f"p = {fm['track_a']['bootstrap_2000']['roc_auc_y_coop_3x']['paired_differences']['M2_minus_B1']['bootstrap_two_sided_p']:.3f}"
+        for p_doc in (ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT.parent / "README.zh-CN.md"):
+            p_txt = p_doc.read_text(encoding="utf-8")
+            assert p_auc_m2_b1 in p_txt, f"Expected {p_auc_m2_b1} in {p_doc}"
+            assert "p = 0.033" not in p_txt and "p = 0.052" not in p_txt, f"Stale pre-fix p-value in {p_doc}"
+        assert p_ap_m2_b1 in (ROOT.parent / "README.zh-CN.md").read_text(encoding="utf-8")
+
+        rho_p0 = fm["track_a"]["metrics"]["P0"]["continuous_delta_p"]["spearman_rho_pooled"]
+        fig1_svg = (ROOT / "reports/figures/fig1_cofactor_steric_switch.svg").read_text(encoding="utf-8")
+        assert f"ρ={rho_p0:+.2f}" in fig1_svg
+
+
+PRIVATE_MARKERS = [
+    b"/" + seg + b"/" for seg in (b"home", b"mnt", b"Users")
+] + [
+    b"C:\\" + b"Users",
+    b"seed" + b"na",
+    b"ning" + b"yu",
+    b"/" + b"tmp/prmt5",
+]
+
+
+class TestHygieneAndStatisticalContracts:
+    def test_no_private_workstation_paths_in_repository(self) -> None:
+        repo_root = ROOT.parent
+        text_exts = {".yaml", ".yml", ".json", ".csv", ".md", ".txt", ".py", ".toml", ".svg", ".html"}
+        checked = 0
+        for p in sorted(repo_root.rglob("*")):
+            if not p.is_file() or p.is_symlink():
+                continue
+            if any(part in {".git", "__pycache__", "outputs"} or part.startswith(".venv") for part in p.parts):
+                continue
+            if p.suffix.lower() not in text_exts:
+                continue
+            data = p.read_bytes()
+            checked += 1
+            for marker in PRIVATE_MARKERS:
+                assert marker not in data, f"Leaked private path marker {marker!r} in {p.relative_to(repo_root)}"
+        assert checked >= 50
+
+    def test_paired_cooperativity_labels_respects_censored_bounds(self) -> None:
+        # Left-censored SAM (< 1000 nM) vs exact MTA (= 100 nM): true SAM could be 1 nM -> straddles, must be quarantined
+        y3, y10, _ = paired_cooperativity_labels("<", 100.0, "<", 1000.0)
+        assert y3 is None and y10 is None
+
+        # Left-censored SAM (< 1000 nM) vs exact MTA (= 100 nM): true ratio < 10x (y10 == 0), straddles 3.16x (y3 is None)
+        y3_sam_lt, y10_sam_lt, _ = paired_cooperativity_labels("=", 100.0, "<", 1000.0)
+        assert y3_sam_lt is None and y10_sam_lt == 0
+
+        y3_sam_lt2, y10_sam_lt2, _ = paired_cooperativity_labels("=", 100.0, "<", 2000.0)
+        assert y3_sam_lt2 is None and y10_sam_lt2 is None
+
+        # Straddling left-censored MTA (< 35 nM) vs SAM = 90 nM (true ratio > 2.57x straddles 3.16x)
+        y3_s1, y10_s1, _ = paired_cooperativity_labels("<", 35.0, "=", 90.0)
+        assert y3_s1 is None and y10_s1 is None
+
+        # MTA < 35 nM vs SAM = 220 nM (true ratio > 6.29x): guaranteed >= 3.16x, straddles 10x
+        y3_s2, y10_s2, _ = paired_cooperativity_labels("<", 35.0, "=", 220.0)
+        assert y3_s2 == 1 and y10_s2 is None
+
+        # Doubly right-censored dead compound (MTA > 19000 nM, SAM > 95000 nM): unambiguously inactive in MTA
+        y3_dead, y10_dead, _ = paired_cooperativity_labels(">", 19000.0, ">", 95000.0)
+        assert y3_dead == 0 and y10_dead == 0
+
+        # Confirmed cooperative inhibitor (MTA = 20 nM, SAM > 500 nM -> >= 25x)
+        y3_pos, y10_pos, _ = paired_cooperativity_labels("=", 20.0, ">", 500.0)
+        assert y3_pos == 1 and y10_pos == 1
+
+    def test_censor_aware_concordance_excludes_coarse_interval_bins(self) -> None:
+        import numpy as np
+
+        p = np.array([7.5, 7.0, 6.2])
+        s = np.array([0.9, 0.5, 0.1])
+        ci_int, npairs_int = censor_aware_concordance_index(p, ["interval", "interval", "interval"], s)
+        assert ci_int is None and npairs_int == 0
+
+        ci_mix, npairs_mix = censor_aware_concordance_index(p, ["=", "interval", "="], s)
+        assert ci_mix == 1.0 and npairs_mix == 1
+
+    def test_conformer_mmff_summary_handles_empty_opt_and_failed_flag(self) -> None:
+        import math
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+
+        mol = Chem.AddHs(Chem.MolFromSmiles("c1ccccc1B(O)O"))
+        ps = AllChem.ETKDGv3()
+        ps.randomSeed = 20261120
+        conf_ids = list(AllChem.EmbedMultipleConfs(mol, numConfs=3, params=ps))
+        assert len(conf_ids) >= 1
+
+        # Empty MMFF94s result list must fall back cleanly without ValueError on np.argmin([])
+        energies_empty, e_min_empty, e_spread_empty, best_idx_empty = _conformer_mmff_summary(mol, conf_ids, opt_res=[])
+        assert len(energies_empty) == len(conf_ids)
+        assert math.isfinite(e_min_empty) and math.isfinite(e_spread_empty)
+        assert 0 <= best_idx_empty < len(conf_ids)
+
+        # Failed conformer (flag == -1) must be masked to +inf rather than 0.0 when converged conformers are > 0 kcal/mol
+        energies_pos, e_min_pos, e_spread_pos, best_idx_pos = _conformer_mmff_summary(
+            mol, [0, 1, 2], opt_res=[(0, 28.5), (-1, -50.0), (0, 41.0)]
+        )
+        assert math.isinf(energies_pos[1])
+        assert best_idx_pos == 0
+        assert e_min_pos == pytest.approx(28.5)
+        assert e_spread_pos == pytest.approx(12.5)
+
+    def test_paired_scaffold_bootstrap_guards_none_ties_and_zero_p(self) -> None:
+        import numpy as np
+
+        scaffolds = ["s1", "s2", "s3", "s4"]
+        scores_tie = {"A": np.array([0.2, 0.4, 0.6, 0.8]), "B": np.array([0.2, 0.4, 0.6, 0.8])}
+        res_tie = paired_scaffold_bootstrap(
+            scaffolds, scores_tie, lambda idx, sub: float(np.mean(sub)), [("A", "B")], n_draws=50, seed=7
+        )
+        assert res_tie["paired_differences"]["A_minus_B"]["bootstrap_two_sided_p"] == 1.0
+
+        scores_sep = {"A": np.array([0.9, 0.9, 0.9, 0.9]), "B": np.array([0.1, 0.1, 0.1, 0.1])}
+        res_sep = paired_scaffold_bootstrap(
+            scaffolds, scores_sep, lambda idx, sub: float(np.mean(sub)), [("A", "B")], n_draws=99, seed=7
+        )
+        p_sep = res_sep["paired_differences"]["A_minus_B"]["bootstrap_two_sided_p"]
+        assert p_sep == pytest.approx(2.0 / 100.0)
+        assert 0.0 < p_sep <= 1.0
+
+        res_none = paired_scaffold_bootstrap(
+            scaffolds, scores_sep, lambda idx, sub: None, [("A", "B")], n_draws=10, seed=7
+        )
+        assert res_none["paired_differences"]["A_minus_B"]["point_diff"] is None
+        assert res_none["paired_differences"]["A_minus_B"]["bootstrap_two_sided_p"] is None
+
+    def test_evaluate_locked_spearman_uses_exact_uncensored_pairs_only(self) -> None:
+        import numpy as np
+        from scipy.stats import spearmanr
+
+        fm = json.loads((ROOT / "reports/results/final_metrics_v2.json").read_text(encoding="utf-8"))
+        ta_struct = [r for r in load_csv("data/processed/track_a_structures.csv") if r["split"] == "test"]
+        ta_lbl = {r["row_id"]: r for r in load_csv("data/processed/sealed_test_labels/track_a_test_labels.csv")}
+        preds = [r for r in load_csv("data/predictions/sealed_predictions.csv") if r["track"] == "track_a" and r["model"] == "M2"]
+        score_map = {r["row_id"]: float(r["score"]) for r in preds}
+
+        exact_rids = [r["row_id"] for r in ta_struct if ta_lbl[r["row_id"]]["mta_rel"] == "=" and ta_lbl[r["row_id"]]["sam_rel"] == "="]
+        assert len(exact_rids) == 62
+        dp_exact = np.array([float(ta_lbl[rid]["delta_p_activity"]) for rid in exact_rids])
+        s_exact = np.array([score_map[rid] for rid in exact_rids])
+        expected_rho = float(spearmanr(dp_exact, s_exact).statistic)
+        assert fm["track_a"]["metrics"]["M2"]["continuous_delta_p"]["spearman_rho_pooled"] == pytest.approx(expected_rho)
+
+    def test_public_sanitization_addendum_matches_live_hashes(self) -> None:
+        repo_root = ROOT.parent
+        addendum = json.loads((ROOT / "receipts/public_sanitization_addendum.json").read_text(encoding="utf-8"))
+        assert addendum["scientific_cohort_feature_and_prediction_bytes_changed"] is False
+        for rel, expected_sha in addendum["immutable_scientific_artifacts_sha256"].items():
+            assert sha256_file(repo_root / rel) == expected_sha, f"Immutable artifact modified: {rel}"
+        for rel, entry in addendum["refreshed_bindings"].items():
+            assert entry["original_pre_sanitization_sha256"] != entry["refreshed_post_sanitization_sha256"], rel
+            assert sha256_file(repo_root / rel) == entry["refreshed_post_sanitization_sha256"], f"Stale addendum hash: {rel}"

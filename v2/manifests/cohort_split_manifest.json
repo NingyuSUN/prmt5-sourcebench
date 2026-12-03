@@ -1,7 +1,7 @@
 {
   "protocol_id": "PRMT5-V2-3D-COOPERATIVITY-2026",
   "bound_sha256": {
-    "configs/protocol_v2.yaml": "4b864aac07d7363ded45dd3c7957a130f12c47856874983cceab957a1a5b421a",
+    "configs/protocol_v2.yaml": "76e17da3e92842643fa92c499e486426f6dd8a9abfc0c5391360a2ec98689de5",
     "manifests/pdb_receptors.json": "5132e63135464453131f39a41cde7ae62acf695e4dcbe7a71a559ee34e7b3d10",
     "manifests/v1_sk_quarantine.json": "7d7d1561beb838269f51aef047d698a0d7dd12f11dd2834e7b46a985092eed08",
     "manifests/m0_source_audit.json": "228292c87868aa72816f76c6cdec8b5abe5de6de5e69cc2255a203b68d11f91c",
@@ -17,6 +17,6 @@
     "data/processed/exclusions_v2.csv": "65a5afcfedc96898648f7eaf2cdf93f5b5fea279fc5ae9d8a6dbe44b9bc7f733",
     "scripts/chemistry_v2.py": "6f12dd36431b26ccdf2fcf1e30f77b21e29b313f5fec3198c4011d37a50c4906",
     "scripts/prepare_receptors.py": "72138f7e80f3dcf04f341cedf82dd78cf08095036331adadc923f74c8814e16b",
-    "scripts/build_cohorts_m0.py": "d9932e1e68ba322627ddcb5dae5775e5add8887a4d15f97effefbcf0b790538c"
+    "scripts/build_cohorts_m0.py": "9c016cbe89309638c4b93148efbd96e6e5d555fa65b91cf49a9f2ac5438ce609"
   }
 }

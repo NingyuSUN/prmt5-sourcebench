@@ -1,7 +1,7 @@
 protocol_id: PRMT5-V2-3D-COOPERATIVITY-2026
 version: "2.0.0"
 frozen_date: "2026-11-20"
-repository: "/home/seedna2/projects/prmt5-v2"
+repository: "https://github.com/NingyuSUN/prmt5-sourcebench"
 
 sacred_invariants:
   v1_sk_test_quarantine:

@@ -1,7 +1,7 @@
 {
   "classical_comparator": "random_forest",
   "code_sha256": {
-    "scripts/benchmark_common.py": "092266544dd05abb8d72ef4a3dfc06de03ba1246ddb6d9f980efb3f78396a1bd",
+    "scripts/benchmark_common.py": "92feb1c2b772bb321f8256b14c362853f35fef70c6ecbe2d78f0bea5245a463d",
     "scripts/evaluate_locked.py": "800599954fa7443267d39580b754f406d1e41a1b5a578cc86fef46eccfb685ff",
     "scripts/predict_locked.py": "bcdc211d7366aaee5977ff5d56a6fc0e6d68aef5a6e113790f4fb545e5ddd75f",
     "scripts/prepare_encoder.py": "00791403337d086ec3e4d404f9f7f6c729d65fab3e353af4d06f3272e74447bf",
@@ -72,7 +72,7 @@
     "reports/models/encoder_preflight.json": "fdca809c1cfccb43e6166c67402caf1b5116a8e46c0d35cb8cd40b27905beca0"
   },
   "locked_at_utc": "2026-10-16T07:07:49.666288+00:00",
-  "model_selection_lock_sha256": "fcd5cd677d5204b368661eebd52e531102aedb0fca622f930e8e9fbe420f493b",
+  "model_selection_lock_sha256": "1cd7b08313a2287693affb2f6719de3ae9d0e7e496ebf19987f472dc06fa09ff",
   "models": {
     "adapted_encoder": {
       "checkpoint_paths": [

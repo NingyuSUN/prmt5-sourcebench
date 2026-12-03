@@ -147,6 +147,7 @@ def evaluate_all(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             ta_dp_rel.append("ambig")
     ta_dp_rel_arr = np.array(ta_dp_rel)
 
+    exact_dp_mask = (ta_dp_rel_arr == "=")
     ta_models = ("B0", "P0", "B1", "M1", "M2")
     ta_scores = load_predictions_for_track(pred_rows, "track_a", ta_rids, ta_models)
 
@@ -154,8 +155,11 @@ def evaluate_all(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     for m in ta_models:
         s = ta_scores[m]
         thr = float(lock["track_a"][m]["validation_threshold"])
-        rho_res = spearmanr(ta_dp, s)
-        rho_val = float(rho_res.statistic) if np.isfinite(rho_res.statistic) else 0.0
+        if exact_dp_mask.sum() >= 5 and len(np.unique(ta_dp[exact_dp_mask])) >= 3 and len(np.unique(s[exact_dp_mask])) >= 2:
+            rho_res = spearmanr(ta_dp[exact_dp_mask], s[exact_dp_mask])
+            rho_val = float(rho_res.statistic) if np.isfinite(rho_res.statistic) else 0.0
+        else:
+            rho_val = 0.0
         ci_pooled, npairs_pooled = censor_aware_concordance_index(ta_dp, ta_dp_rel_arr, s, min_diff=0.10)
         within_study = within_group_weighted_c_index(ta_fams, ta_dp, ta_dp_rel_arr, s)
         per_source_ap = {}
@@ -306,8 +310,14 @@ def evaluate_all(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "mta_cooperative_y3_eq_1": float(o3a_diff_vec[ta_y3 == 1].mean()),
             "non_cooperative_y3_eq_0": float(o3a_diff_vec[ta_y3 == 0].mean()),
         },
-        "spearman_steric_switch_vs_delta_p": float(spearmanr(steric_vec, ta_dp).statistic),
-        "spearman_neg_delta_vina_vs_delta_p": float(spearmanr(-dE_vec, ta_dp).statistic),
+        "spearman_steric_switch_vs_delta_p": (
+            float(spearmanr(steric_vec[exact_dp_mask], ta_dp[exact_dp_mask]).statistic)
+            if exact_dp_mask.sum() >= 5 else 0.0
+        ),
+        "spearman_neg_delta_vina_vs_delta_p": (
+            float(spearmanr(-dE_vec[exact_dp_mask], ta_dp[exact_dp_mask]).statistic)
+            if exact_dp_mask.sum() >= 5 else 0.0
+        ),
     }
 
     report = {
