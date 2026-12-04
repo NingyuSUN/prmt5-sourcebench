@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
   <title id="title">3D cofactor-state pockets lift PRMT5 selectivity AP to 0.6552</title>
   <desc id="desc">Average precision was 0.2553 for adapted MoLFormer on the held-out catalytic patent and 0.6552 for the chiral pocket hybrid on paired cofactor selectivity. The chiral ranker recovered 20 positives among the top 25 potency predictions.</desc>
   <defs>
     <clipPath id="frame">
       <rect x="1" y="1" width="958" height="458" rx="12"/>
     </clipPath>
-    <marker id="arrow" viewBox="0 0 8 10" refX="7" refY="5" markerWidth="8" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1 L7 5 L1 9" fill="none" stroke="#212427" stroke-width="1.5"/>
-    </marker>
   </defs>
   <rect x="1" y="1" width="958" height="458" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
   <g clip-path="url(#frame)">
@@ -17,72 +14,75 @@
       <path d="m221 40 9 -5 9 5 v11 l-9 5 -9 -5z m18 0 9 -5 9 5 v11 l-9 5 -9 -5"/>
       <path d="m225 42 5 -3 m13 11 5 3 5 -3 M257 40 l9 -5 M257 51 l9 5" stroke="#29BA74"/>
     </g>
-    <text x="24" y="38" font-size="13" fill="#A8F0B8" letter-spacing="0.8" font-weight="700">MOLECULAR</text>
-    <text x="24" y="56" font-size="13" fill="#A8F0B8" letter-spacing="0.8" font-weight="700">MODELING</text>
-    <text x="23" y="107" font-size="30" fill="#FFFFFF" font-weight="700">PRMT5</text>
-    <text x="23" y="141" font-size="30" fill="#FFFFFF" font-weight="700">SourceBench</text>
-    <text x="24" y="181" font-size="16" fill="#FFFFFF">Source-Audited Drug</text>
-    <text x="24" y="202" font-size="16" fill="#FFFFFF">Discovery Benchmark</text>
+    <text x="24" y="38" font-size="13" fill="#A8F0B8" text-anchor="start" letter-spacing="0.8" font-weight="700">MOLECULAR</text>
+    <text x="24" y="56" font-size="13" fill="#A8F0B8" text-anchor="start" letter-spacing="0.8" font-weight="700">MODELING</text>
+    <text x="23" y="107" font-size="30" fill="#FFFFFF" text-anchor="start" font-weight="700">PRMT5</text>
+    <text x="23" y="141" font-size="30" fill="#FFFFFF" text-anchor="start" font-weight="700">SourceBench</text>
+    <text x="24" y="181" font-size="16" fill="#FFFFFF" text-anchor="start">Source-Audited Drug</text>
+    <text x="24" y="202" font-size="16" fill="#FFFFFF" text-anchor="start">Discovery Benchmark</text>
     <path d="M24 248 H231 M24 299 H231 M24 350 H231" fill="none" stroke="#29BA74" stroke-width="1"/>
-    <text x="24" y="280" font-size="15.5" fill="#FFFFFF" font-weight="600">3D Pocket Physics</text>
-    <text x="24" y="331" font-size="15.5" fill="#FFFFFF" font-weight="600">Scaffold &amp; Patent Holdouts</text>
-    <text x="24" y="382" font-size="15.5" fill="#FFFFFF" font-weight="600">CPU scoring replay</text>
-    <text x="24" y="439" font-size="14" fill="#A8F0B8" font-weight="600">Open source  ·  MIT code</text>
+    <text x="24" y="280" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="600">3D Pocket Physics</text>
+    <text x="24" y="331" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="600">Scaffold &amp; Patent Holdouts</text>
+    <text x="24" y="382" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="600">CPU scoring replay</text>
+    <text x="24" y="439" font-size="14" fill="#A8F0B8" text-anchor="start" font-weight="600">Open source  ·  MIT code</text>
   </g>
   <g>
-    <text x="285" y="32" font-size="13" fill="#575757" letter-spacing="1" font-weight="700">MEDICINAL CHEMISTRY  /  MODEL TRANSFER</text>
-    <text x="285" y="70" font-size="27" fill="#03522D" font-weight="700">3D cofactor-state pockets lift</text>
-    <text x="285" y="101" font-size="27" fill="#03522D" font-weight="700">PRMT5 selectivity AP to 0.6552</text>
-    <text x="285" y="132" font-size="16" fill="#575757">Source-audited inhibitor transfer benchmark across</text>
-    <text x="285" y="153" font-size="16" fill="#575757">held-out patents, scaffolds, and generations.</text>
+    <text x="285" y="32" font-size="13" fill="#575757" text-anchor="start" letter-spacing="1" font-weight="700">MEDICINAL CHEMISTRY  /  MODEL TRANSFER</text>
+    <text x="285" y="70" font-size="27" fill="#03522D" text-anchor="start" font-weight="700">3D cofactor-state pockets lift</text>
+    <text x="285" y="101" font-size="27" fill="#03522D" text-anchor="start" font-weight="700">PRMT5 selectivity AP to 0.6552</text>
+    <text x="285" y="132" font-size="16" fill="#575757" text-anchor="start">Source-audited inhibitor transfer benchmark across</text>
+    <text x="285" y="153" font-size="16" fill="#575757" text-anchor="start">held-out patents, scaffolds, and generations.</text>
   </g>
-  <g aria-label="Source-Audited Assay Set → Cofactor-State 3D Pockets → Patent &amp; Scaffold Holdouts → Cross-Gen Transfer Eval">
-    <path d="M394 201 H490" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <path d="M558 201 H654" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <path d="M722 201 H818" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <circle cx="852" cy="201" r="26" fill="none" stroke="#29BA74" stroke-dasharray="5,4"/>
-    <g text-anchor="middle">
+  <g aria-label="1. Source-Audited Assay Set; 2. Cofactor-State 3D Pockets; 3. Patent and Scaffold Holdouts; 4. Cross-Gen Transfer Eval">
+    <path d="M392 201 H492" fill="none" stroke="#212427" stroke-width="1.6"/>
+    <path d="M485 196 L492 201 L485 206" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M556 201 H656" fill="none" stroke="#212427" stroke-width="1.6"/>
+    <path d="M649 196 L656 201 L649 206" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M720 201 H814" fill="none" stroke="#212427" stroke-width="1.6"/>
+    <path d="M807 196 L814 201 L807 206" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="852" cy="201" r="26" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <g>
       <circle cx="360" cy="201" r="18" fill="#03522D"/>
-      <text x="360" y="207" font-size="17" fill="#FFFFFF" font-weight="700">1</text>
-      <text x="360" y="249" font-size="15.5" fill="#212427" font-weight="700">Source-Audited</text>
-      <text x="360" y="269" font-size="15.5" fill="#212427" font-weight="700">Assay Set</text>
+      <text x="360" y="207" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+      <text x="360" y="249" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Source-Audited</text>
+      <text x="360" y="269" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Assay Set</text>
     </g>
-    <g text-anchor="middle">
+    <g>
       <circle cx="524" cy="201" r="18" fill="#03522D"/>
-      <text x="524" y="207" font-size="17" fill="#FFFFFF" font-weight="700">2</text>
-      <text x="524" y="249" font-size="15.5" fill="#212427" font-weight="700">Cofactor-State</text>
-      <text x="524" y="269" font-size="15.5" fill="#212427" font-weight="700">3D Pockets</text>
+      <text x="524" y="207" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+      <text x="524" y="249" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Cofactor-State</text>
+      <text x="524" y="269" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">3D Pockets</text>
     </g>
-    <g text-anchor="middle">
+    <g>
       <circle cx="688" cy="201" r="18" fill="#29BA74"/>
-      <text x="688" y="207" font-size="17" fill="#03522D" font-weight="700">3</text>
-      <text x="688" y="249" font-size="15.5" fill="#212427" font-weight="700">Patent &amp; Scaffold</text>
-      <text x="688" y="269" font-size="15.5" fill="#212427" font-weight="700">Holdouts</text>
+      <text x="688" y="207" font-size="17" fill="#03522D" text-anchor="middle" font-weight="700">3</text>
+      <text x="688" y="249" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Patent &amp; Scaffold</text>
+      <text x="688" y="269" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Holdouts</text>
     </g>
-    <g text-anchor="middle">
+    <g>
       <circle cx="852" cy="201" r="18" fill="#29BA74"/>
-      <text x="852" y="207" font-size="17" fill="#03522D" font-weight="700">4</text>
-      <text x="852" y="249" font-size="15.5" fill="#212427" font-weight="700">Cross-Gen</text>
-      <text x="852" y="269" font-size="15.5" fill="#212427" font-weight="700">Transfer Eval</text>
+      <text x="852" y="207" font-size="17" fill="#03522D" text-anchor="middle" font-weight="700">4</text>
+      <text x="852" y="249" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Cross-Gen</text>
+      <text x="852" y="269" font-size="15.5" fill="#212427" text-anchor="middle" font-weight="700">Transfer Eval</text>
     </g>
   </g>
   <g aria-label="Reported benchmark results">
-    <path d="M285 292 H932" stroke="#E2E8F0" fill="none"/>
-    <rect x="510" y="292" width="211" height="146" rx="6" fill="#D7FDEA"/>
+    <path d="M285 292 H930" stroke="#E2E8F0" fill="none"/>
+    <rect x="285" y="292" width="218" height="146" rx="6" fill="#D7FDEA"/>
     <g>
-      <text x="299" y="349" font-size="40" fill="#197A56" font-weight="700">0.2553</text>
-      <text x="299" y="379" font-size="15.5" fill="#212427" font-weight="700">Held-out patent AP</text>
-      <text x="299" y="405" font-size="13.5" fill="#575757">Catalytic · adapted MoLFormer</text>
+      <text x="299" y="349" font-size="40" fill="#03522D" text-anchor="start" font-weight="700">0.6552</text>
+      <text x="299" y="379" font-size="15.5" fill="#212427" text-anchor="start" font-weight="700">Cofactor selectivity AP</text>
+      <text x="299" y="405" font-size="13.5" fill="#575757" text-anchor="start">Chiral 2D + 3D pockets (v2)</text>
     </g>
     <g>
-      <text x="524" y="349" font-size="40" fill="#03522D" font-weight="700">0.6552</text>
-      <text x="524" y="379" font-size="15.5" fill="#212427" font-weight="700">Cofactor selectivity AP</text>
-      <text x="524" y="405" font-size="13.5" fill="#575757">Chiral 2D + 3D pockets</text>
+      <text x="524" y="349" font-size="40" fill="#197A56" text-anchor="start" font-weight="700">20 / 25</text>
+      <text x="524" y="379" font-size="15.5" fill="#212427" text-anchor="start" font-weight="700">Top-25 potency hits</text>
+      <text x="524" y="405" font-size="13.5" fill="#575757" text-anchor="start">Chiral pairwise ranker · 2.55x</text>
     </g>
     <g>
-      <text x="742" y="349" font-size="40" fill="#197A56" font-weight="700">20/25</text>
-      <text x="742" y="379" font-size="15.5" fill="#212427" font-weight="700">Top-25 potency hits</text>
-      <text x="742" y="405" font-size="13.5" fill="#575757">Chiral within-assay ranker</text>
+      <text x="742" y="349" font-size="40" fill="#197A56" text-anchor="start" font-weight="700">0.2553</text>
+      <text x="742" y="379" font-size="15.5" fill="#212427" text-anchor="start" font-weight="700">Catalytic patent AP</text>
+      <text x="742" y="405" font-size="13.5" fill="#575757" text-anchor="start">MoLFormer vs 0.2805 random</text>
     </g>
   </g>
   <rect x="1" y="1" width="958" height="458" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
